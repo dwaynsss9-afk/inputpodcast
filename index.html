@@ -1,0 +1,762 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>INPUT Podcast — Media Kit</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,700;1,300&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --red: #E8240A;
+    --red-dark: #B01800;
+    --red-light: #FF3D22;
+    --black: #0A0A0A;
+    --white: #F5F2EE;
+    --grey: #1A1A1A;
+    --grey-mid: #2E2E2E;
+    --grey-light: #888;
+    --accent: #F5F2EE;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--black);
+    color: var(--white);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 300;
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 1000;
+    opacity: 0.4;
+  }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-left {
+    background: var(--red);
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 60px 50px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-left::before {
+    content: 'INPUT';
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 28vw;
+    color: rgba(0,0,0,0.12);
+    position: absolute;
+    bottom: -80px;
+    left: -20px;
+    line-height: 1;
+    pointer-events: none;
+    white-space: nowrap;
+  }
+
+  .logo-circle {
+    width: 140px;
+    height: 140px;
+    background: var(--black);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 40px;
+    position: relative;
+    z-index: 2;
+    box-shadow: 0 0 0 4px rgba(255,255,255,0.15);
+  }
+
+  .logo-text {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 38px;
+    color: var(--red);
+    letter-spacing: 2px;
+  }
+
+  .hero-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.6);
+    margin-bottom: 12px;
+    position: relative;
+    z-index: 2;
+  }
+
+  .hero-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(72px, 10vw, 120px);
+    line-height: 0.9;
+    color: var(--white);
+    position: relative;
+    z-index: 2;
+    margin-bottom: 24px;
+  }
+
+  .hero-sub {
+    font-size: 15px;
+    font-weight: 300;
+    color: rgba(255,255,255,0.85);
+    max-width: 340px;
+    position: relative;
+    z-index: 2;
+    line-height: 1.7;
+  }
+
+  .hero-right {
+    background: var(--black);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 60px 50px;
+    border-left: 1px solid var(--grey-mid);
+  }
+
+  .media-kit-badge {
+    display: inline-block;
+    background: var(--red);
+    color: var(--white);
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    padding: 6px 14px;
+    margin-bottom: 50px;
+    align-self: flex-start;
+  }
+
+  .stats-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2px;
+    margin-bottom: 50px;
+  }
+
+  .stat-box {
+    background: var(--grey);
+    padding: 28px 24px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .stat-box::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 3px;
+    height: 100%;
+    background: var(--red);
+  }
+
+  .stat-number {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 52px;
+    color: var(--white);
+    line-height: 1;
+    display: block;
+  }
+
+  .stat-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--grey-light);
+    margin-top: 6px;
+    display: block;
+  }
+
+  .platforms-row {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .platform-tag {
+    background: var(--grey-mid);
+    color: var(--white);
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 8px 14px;
+    border: 1px solid var(--grey-mid);
+  }
+
+  section { padding: 100px 0; position: relative; }
+
+  .container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 50px;
+  }
+
+  .section-eyebrow {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--red);
+    margin-bottom: 20px;
+    display: block;
+  }
+
+  .section-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(48px, 6vw, 80px);
+    line-height: 0.95;
+    margin-bottom: 40px;
+  }
+
+  /* ABOUT */
+  .about {
+    background: var(--grey);
+    border-top: 1px solid var(--grey-mid);
+    border-bottom: 1px solid var(--grey-mid);
+  }
+
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: start;
+  }
+
+  .about-text {
+    font-size: 16px;
+    line-height: 1.8;
+    color: rgba(245,242,238,0.8);
+  }
+
+  .about-text p + p { margin-top: 20px; }
+
+  .quote-block {
+    border-left: 3px solid var(--red);
+    padding: 24px 32px;
+    background: var(--black);
+    font-size: 20px;
+    font-weight: 500;
+    font-style: italic;
+    line-height: 1.6;
+    color: var(--white);
+  }
+
+  .quote-block cite {
+    display: block;
+    margin-top: 16px;
+    font-size: 12px;
+    font-style: normal;
+    font-family: 'DM Mono', monospace;
+    letter-spacing: 2px;
+    color: var(--grey-light);
+  }
+
+  /* TOPICS */
+  .topics-list {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2px;
+    margin-top: 20px;
+  }
+
+  .topic-item {
+    background: var(--grey);
+    padding: 28px 24px;
+    position: relative;
+    overflow: hidden;
+    transition: background 0.2s;
+  }
+
+  .topic-item:hover { background: var(--grey-mid); }
+
+  .topic-number {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    color: var(--red);
+    letter-spacing: 2px;
+    display: block;
+    margin-bottom: 12px;
+  }
+
+  .topic-name {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 28px;
+    line-height: 1;
+    color: var(--white);
+    display: block;
+    margin-bottom: 8px;
+  }
+
+  .topic-desc {
+    font-size: 13px;
+    color: var(--grey-light);
+    line-height: 1.5;
+  }
+
+  /* CREATOR */
+  .creator-section { background: var(--black); }
+
+  .creator-grid {
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: 60px;
+    align-items: start;
+  }
+
+  .creator-card {
+    background: var(--grey);
+    padding: 40px 32px;
+    position: relative;
+  }
+
+  .creator-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    background: var(--red);
+  }
+
+  .creator-name {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 40px;
+    line-height: 1;
+    margin-bottom: 6px;
+  }
+
+  .creator-role {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--red);
+    margin-bottom: 24px;
+    display: block;
+  }
+
+  .creator-contact {
+    margin-top: 28px;
+    padding-top: 24px;
+    border-top: 1px solid var(--grey-mid);
+  }
+
+  .contact-line {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    color: var(--grey-light);
+    margin-bottom: 6px;
+    display: block;
+  }
+
+  .contact-line a { color: var(--white); text-decoration: none; }
+
+  .skills-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 20px;
+  }
+
+  .skill-tag {
+    border: 1px solid var(--grey-mid);
+    color: var(--grey-light);
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 6px 12px;
+  }
+
+  .creator-bio {
+    font-size: 16px;
+    line-height: 1.8;
+    color: rgba(245,242,238,0.8);
+  }
+
+  .creator-bio p + p { margin-top: 18px; }
+  .creator-bio strong { color: var(--white); font-weight: 500; }
+
+  /* FORMAT */
+  .format-section {
+    background: var(--grey);
+    border-top: 1px solid var(--grey-mid);
+  }
+
+  .format-row {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 2px;
+    margin-top: 40px;
+  }
+
+  .format-box {
+    background: var(--black);
+    padding: 36px 28px;
+    text-align: center;
+  }
+
+  .format-icon { font-size: 32px; margin-bottom: 16px; display: block; }
+
+  .format-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--grey-light);
+    margin-bottom: 8px;
+    display: block;
+  }
+
+  .format-value {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 26px;
+    color: var(--white);
+    line-height: 1.1;
+  }
+
+  /* COLLABORATION */
+  .collab-section { background: var(--red); }
+  .collab-section .section-eyebrow { color: rgba(255,255,255,0.6); }
+  .collab-section .section-title { color: var(--white); }
+
+  .collab-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2px;
+    margin-top: 40px;
+  }
+
+  .collab-box {
+    background: rgba(0,0,0,0.2);
+    padding: 36px 28px;
+    transition: background 0.2s;
+  }
+
+  .collab-box:hover { background: rgba(0,0,0,0.35); }
+
+  .collab-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 32px;
+    color: var(--white);
+    margin-bottom: 12px;
+  }
+
+  .collab-desc {
+    font-size: 14px;
+    color: rgba(255,255,255,0.75);
+    line-height: 1.6;
+  }
+
+  /* FOOTER */
+  .footer {
+    background: var(--black);
+    border-top: 1px solid var(--grey-mid);
+    padding: 60px 0;
+  }
+
+  .footer-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 40px;
+  }
+
+  .footer-logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 48px;
+    color: var(--red);
+    line-height: 1;
+  }
+
+  .footer-links {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    text-align: right;
+  }
+
+  .footer-link {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 2px;
+    color: var(--grey-light);
+    text-decoration: none;
+    text-transform: uppercase;
+    transition: color 0.2s;
+  }
+
+  .footer-link:hover { color: var(--white); }
+
+  .footer-copy {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 2px;
+    color: var(--grey-light);
+    text-align: center;
+    margin-top: 40px;
+    text-transform: uppercase;
+  }
+
+  .red-line { width: 40px; height: 3px; background: var(--red); margin-bottom: 32px; }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .hero-left { animation: fadeUp 0.8s ease forwards; }
+  .hero-right { animation: fadeUp 0.8s ease forwards; animation-delay: 0.1s; }
+
+  @media (max-width: 768px) {
+    .hero { grid-template-columns: 1fr; }
+    .hero-left { min-height: 50vh; padding: 40px 30px; }
+    .hero-right { padding: 40px 30px; }
+    .about-grid, .creator-grid { grid-template-columns: 1fr; gap: 40px; }
+    .topics-list, .format-row, .collab-grid { grid-template-columns: 1fr 1fr; }
+    .container { padding: 0 24px; }
+    .footer-inner { flex-direction: column; text-align: center; }
+    .footer-links { text-align: center; }
+    .stats-grid { grid-template-columns: 1fr 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-left">
+    <div class="logo-circle">
+      <span class="logo-text">INPUT</span>
+    </div>
+    <span class="hero-label">Podcast · Milano · Dal 2024</span>
+    <h1 class="hero-title">INPUT</h1>
+    <p class="hero-sub">Il podcast che avrei voluto ascoltare qualche anno fa — e che mi riascolto ancora adesso, perché cresce con me.</p>
+  </div>
+
+  <div class="hero-right">
+    <span class="media-kit-badge">Media Kit 2026</span>
+
+    <div class="stats-grid">
+      <div class="stat-box">
+        <span class="stat-number">26+</span>
+        <span class="stat-label">Episodi pubblicati</span>
+      </div>
+      <div class="stat-box">
+        <span class="stat-number">500+</span>
+        <span class="stat-label">Ascolti totali</span>
+      </div>
+      <div class="stat-box">
+        <span class="stat-number">2</span>
+        <span class="stat-label">Stagioni completate</span>
+      </div>
+      <div class="stat-box">
+        <span class="stat-number">3</span>
+        <span class="stat-label">Piattaforme attive</span>
+      </div>
+    </div>
+
+    <div class="platforms-row">
+      <span class="platform-tag">Apple Podcasts</span>
+      <span class="platform-tag">Spotify</span>
+      <span class="platform-tag">Google Podcasts</span>
+      <span class="platform-tag">@inputpodcast_</span>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about">
+  <div class="container">
+    <div class="about-grid">
+      <div>
+        <span class="section-eyebrow">Il Progetto</span>
+        <h2 class="section-title">Di cosa parla INPUT</h2>
+        <div class="about-text">
+          <p>INPUT è il podcast per chi è nella fase in mezzo — non più alla partenza, non ancora all'arrivo — e si rifiuta di fingere di avercela fatta.</p>
+          <p>È per chi sente di avere molto potenziale ma fatica a dargli voce. Per chi sa che non si arrenderà, ma ogni tanto ha bisogno di qualcuno che lo ricordi. Per chi vuole costruire una versione di sé che sia un buon esempio — per gli altri, prima ancora che per se stesso.</p>
+          <p>Ogni episodio affronta un tema reale con onestà: senza frasi motivazionali, senza retorica da guru, senza la pressione di dover dare sempre il massimo. Solo riflessioni concrete, in prima persona, da chi sta camminando sulla stessa strada.</p>
+        </div>
+      </div>
+      <div class="quote-block">
+        "Il podcast che avrei voluto ascoltare qualche anno fa. E che mi riascolto ancora adesso, perché sta crescendo con me."
+        <cite>— Davide Angelini, creator di INPUT</cite>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TEMI -->
+<section style="background: var(--black); padding: 100px 0;">
+  <div class="container">
+    <span class="section-eyebrow">Contenuto</span>
+    <h2 class="section-title">I Temi Trattati</h2>
+    <div class="topics-list">
+      <div class="topic-item">
+        <span class="topic-number">01</span>
+        <span class="topic-name">Visione</span>
+        <span class="topic-desc">Come trovare la propria direzione quando il contesto non ti supporta e tutti sembrano avere già le risposte.</span>
+      </div>
+      <div class="topic-item">
+        <span class="topic-number">02</span>
+        <span class="topic-name">Potenziale</span>
+        <span class="topic-desc">Il divario tra chi sei e chi potresti essere — e come imparare a stare in quella distanza senza spegnerti.</span>
+      </div>
+      <div class="topic-item">
+        <span class="topic-number">03</span>
+        <span class="topic-name">Coraggio</span>
+        <span class="topic-desc">Scegliere una strada non convenzionale in un paese che premia la sicurezza sopra tutto il resto.</span>
+      </div>
+      <div class="topic-item">
+        <span class="topic-number">04</span>
+        <span class="topic-name">Abitudini</span>
+        <span class="topic-desc">Non la disciplina da manuale — ma quella imperfetta, quotidiana, di chi ci prova anche quando non ne ha voglia.</span>
+      </div>
+      <div class="topic-item">
+        <span class="topic-number">05</span>
+        <span class="topic-name">Fallimento</span>
+        <span class="topic-desc">Come si rientra in carreggiata. Come si smette di aspettare il momento giusto. Come si riparte dal punto esatto in cui ci si è fermati.</span>
+      </div>
+      <div class="topic-item">
+        <span class="topic-number">06</span>
+        <span class="topic-name">Identità</span>
+        <span class="topic-desc">Chi sei quando smetti di essere quello che gli altri si aspettano — e come costruire qualcosa di tuo in mezzo al rumore.</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FORMATO -->
+<section class="format-section">
+  <div class="container">
+    <span class="section-eyebrow">Formato</span>
+    <h2 class="section-title">Come è strutturato</h2>
+    <div class="format-row">
+      <div class="format-box">
+        <span class="format-icon">🎙️</span>
+        <span class="format-label">Formato</span>
+        <span class="format-value">Monologhi & Mini-serie tematiche</span>
+      </div>
+      <div class="format-box">
+        <span class="format-icon">⏱️</span>
+        <span class="format-label">Durata media</span>
+        <span class="format-value">10 – 16 min</span>
+      </div>
+      <div class="format-box">
+        <span class="format-icon">📅</span>
+        <span class="format-label">Cadenza</span>
+        <span class="format-value">Settimanale</span>
+      </div>
+      <div class="format-box">
+        <span class="format-icon">🗣️</span>
+        <span class="format-label">Lingua</span>
+        <span class="format-value">Italiano</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CREATOR -->
+<section class="creator-section">
+  <div class="container">
+    <span class="section-eyebrow">Il Creator</span>
+    <h2 class="section-title">Chi c'è dietro INPUT</h2>
+    <div class="creator-grid">
+      <div class="creator-card">
+        <div class="creator-name">Davide Giovanni Angelini</div>
+        <span class="creator-role">Ideatore · Autore · Produttore</span>
+        <div class="red-line"></div>
+        <div class="skills-grid">
+          <span class="skill-tag">Audio Production</span>
+          <span class="skill-tag">Storytelling</span>
+          <span class="skill-tag">Content Strategy</span>
+          <span class="skill-tag">Adobe Audition</span>
+          <span class="skill-tag">Premiere Pro</span>
+          <span class="skill-tag">AI Tools</span>
+        </div>
+        <div class="creator-contact">
+          <span class="contact-line">📧 <a href="mailto:angelini.davide.g@gmail.com">angelini.davide.g@gmail.com</a></span>
+          <span class="contact-line">📱 <a href="tel:+393738655929">+39 373 865 5929</a></span>
+          <span class="contact-line">📍 Milano, Italia</span>
+          <span class="contact-line">🔗 <a href="https://www.linkedin.com/in/davide-angelini-841aa518a/">LinkedIn</a></span>
+        </div>
+      </div>
+
+      <div class="creator-bio">
+        <p>Davide Giovanni Angelini è un <strong>Junior Digital & Content Creator</strong> con base a Milano, specializzato in contenuti audio, storytelling e comunicazione digitale.</p>
+        <p>Si è formato al <strong>Liceo Artistico Caravaggio</strong> (indirizzo Audiovisivo e Multimediale) e all'<strong>ITS Machina Lonati</strong> in Marketing e Comunicazione Internazionale. Ha approfondito il marketing digitale e l'intelligenza artificiale applicata ai contenuti con <strong>Start2Impact University</strong>.</p>
+        <p>Ha maturato esperienza nell'engagement e nella loyalty come analista presso <strong>Jakala</strong>, e nella produzione video e content creation presso <strong>Nuvola Verde</strong>. Attualmente lavora come <strong>Coffee Specialist da Nespresso</strong>, dove affina la capacità di comunicare con persone molto diverse tra loro — una competenza che porta direttamente dentro ogni episodio di INPUT.</p>
+        <p>INPUT non è solo un progetto editoriale. È il posto dove competenze tecniche, sensibilità narrativa e vissuto personale si incontrano — con l'obiettivo di creare qualcosa che sia davvero utile a chi, come Davide, sta ancora costruendo la sua strada.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- COLLABORAZIONI -->
+<section class="collab-section">
+  <div class="container">
+    <span class="section-eyebrow">Opportunità</span>
+    <h2 class="section-title">Collaboriamo</h2>
+    <div class="collab-grid">
+      <div class="collab-box">
+        <div class="collab-title">Ospitate & Interviste</div>
+        <div class="collab-desc">Hai una storia concreta da raccontare — un percorso non lineare, una scelta coraggiosa, una visione costruita nonostante tutto? Portala dentro INPUT. Niente filtri, niente copioni.</div>
+      </div>
+      <div class="collab-box">
+        <div class="collab-title">Brand & Sponsorship</div>
+        <div class="collab-desc">Cerchi un contesto autentico per raggiungere un pubblico giovane, attento e orientato alla crescita personale? Lavoriamo in modo coerente con il progetto — zero inserzioni, solo integrazione vera.</div>
+      </div>
+      <div class="collab-box">
+        <div class="collab-title">Produzione Podcast</div>
+        <div class="collab-desc">Hai un'idea per un podcast o vuoi lanciarne uno per il tuo brand o progetto? Posso supportarti in ideazione, registrazione, montaggio e distribuzione — dalla voce alla pubblicazione.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-inner">
+      <div class="footer-logo">INPUT</div>
+      <div style="text-align: center;">
+        <div style="font-family: 'DM Mono', monospace; font-size: 11px; letter-spacing: 2px; color: var(--grey-light); text-transform: uppercase; margin-bottom: 8px;">Seguici su</div>
+        <div style="display: flex; gap: 12px; justify-content: center;">
+          <a href="https://www.instagram.com/inputpodcast_/" class="footer-link">Instagram</a>
+          <a href="https://podcasts.apple.com/podcast/id1768779012" class="footer-link">Apple Podcasts</a>
+          <a href="https://linktr.ee/inputpodcast" class="footer-link">Linktree</a>
+        </div>
+      </div>
+      <div class="footer-links">
+        <a href="mailto:angelini.davide.g@gmail.com" class="footer-link">angelini.davide.g@gmail.com</a>
+        <a href="tel:+393738655929" class="footer-link">+39 373 865 5929</a>
+        <span class="footer-link">Milano, Italia</span>
+      </div>
+    </div>
+    <div class="footer-copy">© 2026 INPUT Podcast · Davide Giovanni Angelini · Tutti i diritti riservati</div>
+  </div>
+</footer>
+
+</body>
+</html>
